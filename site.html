@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Мир динозавров | Доисторическая энциклопедия</title>
+    <!-- Google Fonts для современного стиля -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F9F6EF;
+            font-family: 'Inter', sans-serif;
+            color: #2C2B28;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* типографика */
+        h1, h2, h3, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* header с фоном ископаемого оттенка */
+        .hero {
+            background: linear-gradient(120deg, #2F5D3A 0%, #1E3A2E 100%);
+            color: white;
+            padding: 60px 0 70px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🦕";
+            font-size: 220px;
+            position: absolute;
+            bottom: -30px;
+            right: 20px;
+            opacity: 0.1;
+            pointer-events: none;
+            transform: rotate(-8deg);
+        }
+
+        .hero::after {
+            content: "🦖";
+            font-size: 180px;
+            position: absolute;
+            top: 20px;
+            left: -40px;
+            opacity: 0.08;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 620px;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .badge-era {
+            display: inline-block;
+            background: rgba(255,215,150,0.2);
+            backdrop-filter: blur(4px);
+            padding: 6px 18px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,215,150,0.5);
+        }
+
+        /* навигация */
+        .nav-bar {
+            background: #FFFFFF;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            padding: 1rem 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #2C5A3B;
+            transition: 0.2s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a i {
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: #D68B45;
+            transform: translateY(-2px);
+        }
+
+        /* секции */
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #E5DDD0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 48px;
+            color: #2C4B35;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: #D68B45;
+            margin: 12px auto 0;
+            border-radius: 4px;
+        }
+
+        /* карточки динозавров (сетка) */
+        .dino-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-top: 16px;
+        }
+
+        .dino-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid #f0e5d8;
+        }
+
+        .dino-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 24px 36px -16px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-img {
+            height: 210px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 12px;
+        }
+
+        .diet-badge {
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(4px);
+            padding: 5px 12px;
+            border-radius: 40px;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .card-text {
+            padding: 22px 22px 26px;
+        }
+
+        .card-text h3 {
+            font-size: 1.7rem;
+            margin-bottom: 8px;
+            color: #2F5D3A;
+        }
+
+        .card-text .period {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            color: #D68B45;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .card-text p {
+            color: #4a4a46;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+
+        .fact-icon {
+            border-top: 1px solid #EFE5DA;
+            margin-top: 12px;
+            padding-top: 14px;
+            font-size: 0.85rem;
+            display: flex;
+            gap: 10px;
+            color: #5A6E4A;
+        }
+
+        /* периоды */
+        .periods-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .period-card {
+            background: white;
+            border-radius: 36px;
+            padding: 28px 24px;
+            flex: 1;
+            min-width: 210px;
+            text-align: center;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+            transition: 0.2s;
+            border: 1px solid #ECE2D4;
+        }
+
+        .period-card i {
+            font-size: 2.5rem;
+            color: #D68B45;
+            margin-bottom: 18px;
+        }
+
+        .period-card h3 {
+            font-size: 1.7rem;
+            margin-bottom: 12px;
+        }
+
+        .period-card p {
+            font-size: 0.9rem;
+        }
+
+        /* факты карусель / сетка фактов */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+
+        .fact-item {
+            background: #FFFBF5;
+            border-radius: 32px;
+            padding: 28px 20px;
+            text-align: center;
+            transition: 0.2s;
+            border-left: 5px solid #D68B45;
+        }
+
+        .fact-item i {
+            font-size: 2.2rem;
+            color: #C07C3A;
+            margin-bottom: 16px;
+        }
+
+        .fact-item p {
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        /* цитата / контакты */
+        .quote-block {
+            background: #2C5A3B;
+            color: white;
+            border-radius: 48px;
+            padding: 48px 32px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .quote-block i {
+            font-size: 2rem;
+            opacity: 0.7;
+            margin-bottom: 16px;
+            display: inline-block;
+        }
+
+        .quote-block p {
+            font-size: 1.3rem;
+            font-style: italic;
+            max-width: 720px;
+            margin: 0 auto;
+            font-family: 'Playfair Display', serif;
+        }
+
+        footer {
+            background: #23201C;
+            color: #cbcbc4;
+            padding: 44px 0 28px;
+            text-align: center;
+        }
+
+        footer a {
+            color: #DDB580;
+            text-decoration: none;
+        }
+
+        .social-links {
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            gap: 26px;
+        }
+
+        .social-links a {
+            color: #e2cfb3;
+            font-size: 1.5rem;
+            transition: 0.2s;
+        }
+
+        .social-links a:hover {
+            color: #F5BD7A;
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.5rem; }
+            .section-title { font-size: 2rem; }
+            .container { padding: 0 20px; }
+            .nav-links { gap: 1.2rem; }
+        }
+
+        button, .fake-button {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Герой / шапка -->
+<div class="hero">
+    <div class="container hero-content">
+        <div class="badge-era">🦴 Триасс – Юра – Мел</div>
+        <h1>Доисторические гиганты<br>Мир динозавров</h1>
+        <p>Откройте эпоху, когда Землю населяли удивительные создания — от величественных зауроподов до быстрых хищников. Исследуйте виды, периоды и тайны мезозойской эры.</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+            <a href="#dinosaurs" style="background: #E6A157; color:#2D2A24; padding: 10px 28px; border-radius: 40px; font-weight: 700; text-decoration: none; display: inline-flex; gap: 8px;">🦖 Изучить виды <i class="fas fa-arrow-right"></i></a>
+            <a href="#facts" style="background: rgba(255,255,245,0.2); backdrop-filter: blur(5px); padding: 10px 28px; border-radius: 40px; font-weight: 600; text-decoration: none; color: white;"><i class="fas fa-lightbulb"></i> Удивительные факты</a>
+        </div>
+    </div>
+</div>
+
+<!-- Стикер навигация -->
+<div class="nav-bar">
+    <div class="container">
+        <div class="nav-links">
+            <a href="#dinosaurs"><i class="fas fa-skull"></i> Динозавры</a>
+            <a href="#periods"><i class="fas fa-clock"></i> Периоды</a>
+            <a href="#facts"><i class="fas fa-star-of-life"></i> Интересные факты</a>
+            <a href="#about"><i class="fas fa-leaf"></i> О мезозое</a>
+        </div>
+    </div>
+</div>
+
+<main>
+    <!-- Секция динозавров -->
+    <section id="dinosaurs">
+        <div class="container">
+            <h2 class="section-title">Знаменитые ящеры</h2>
+            <div class="dino-grid">
+                <!-- Тираннозавр Рекс -->
+                <div class="dino-card">
+                    <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1562804286-1b0c82dcdc36?q=80&w=2070&auto=format'); background-size: cover;">
+                        <span class="diet-badge"><i class="fas fa-utensils"></i> Хищник</span>
+                    </div>
+                    <div class="card-text">
+                        <h3>Tyrannosaurus rex</h3>
+                        <span class="period"><i class="far fa-calendar-alt"></i> Поздний мел (~68-66 млн лет)</span>
+                        <p>Один из крупнейших наземных хищников всех времён. Мощные челюсти и острые зубы длиной до 30 см. Несмотря на маленькие передние лапы, T-Rex был грозой того времени.</p>
+                        <div class="fact-icon"><i class="fas fa-ruler-combined"></i> Длина до 12,3 м · Вес ~7-8 тонн</div>
+                    </div>
+                </div>
+                <!-- Трицератопс -->
+                <div class="dino-card">
+                    <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1613924923969-a4720abcaddb?q=80&w=1974&auto=format'); background-size: cover;">
+                        <span class="diet-badge"><i class="fas fa-seedling"></i> Травоядный</span>
+                    </div>
+                    <div class="card-text">
+                        <h3>Triceratops</h3>
+                        <span class="period"><i class="far fa-calendar-alt"></i> Поздний мел (68-66 млн лет)</span>
+                        <p>Знаменитый рогатый динозавр с массивным воротником. Использовал рога для защиты от хищников и внутривидовых боёв. Окаменелости часто находят рядом с T-Rex.</p>
+                        <div class="fact-icon"><i class="fas fa-shield-alt"></i> Три рога · Длина до 9 м</div>
+                    </div>
+                </div>
+                <!-- Велоцираптор -->
+                <div class="dino-card">
+                    <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?q=80&w=2070&auto=format'); background-size: cover;">
+                        <span class="diet-badge"><i class="fas fa-utensils"></i> Хищник</span>
+                    </div>
+                    <div class="card-text">
+                        <h3>Velociraptor</h3>
+                        <span class="period"><i class="far fa-calendar-alt"></i> Поздний мел (~75-71 млн лет)</span>
+                        <p>Небольшой, но очень умный охотник. Обладал серповидными когтями и перьями. Охотился стаями, был быстрым и ловким тероподом.</p>
+                        <div class="fact-icon"><i class="fas fa-feather-alt"></i> Оперение · Длина ~2 м, вес ~15 кг</div>
+                    </div>
+                </div>
+                <!-- Брахиозавр -->
+                <div class="dino-card">
+                    <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1617531310006-a5bd6b1dfcd7?q=80&w=1887&auto=format'); background-size: cover;">
+                        <span class="diet-badge"><i class="fas fa-seedling"></i> Травоядный</span>
+                    </div>
+                    <div class="card-text">
+                        <h3>Brachiosaurus</h3>
+                        <span class="period"><i class="far fa-calendar-alt"></i> Поздняя юра (~154-150 млн лет)</span>
+                        <p>Гигантский зауропод с длинной шеей, позволявшей объедать верхушки деревьев. Передние ноги длиннее задних, из-за чего корпус наклонён вверх.</p>
+                        <div class="fact-icon"><i class="fas fa-tree"></i> Высота до 12-16 м · Вес ~30-50 тонн</div>
+                    </div>
+                </div>
+                <!-- Стегозавр -->
+                <div class="dino-card">
+                    <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=2070&auto=format'); background-size: cover;">
+                        <span class="diet-badge"><i class="fas fa-seedling"></i> Травоядный</span>
+                    </div>
+                    <div class="card-text">
+                        <h3>Stegosaurus</h3>
+                        <span class="period"><i class="far fa-calendar-alt"></i> Поздняя юра (~155-150 млн лет)</span>
+                        <p>Узнаваем по костным пластинам на спине и шипам на хвосте. Мозг размером с грецкий орех, но это не мешало ему процветать.</p>
+                        <div class="fact-icon"><i class="fas fa-gripfire"></i> Хвостовые шипы (тагомизер) · Длина 9 м</div>
+                    </div>
+                </div>
+                <!-- Спинозавр -->
+                <div class="dino-card">
+                    <div class="card-img" style="background-image: linear-gradient(0deg, rgba(0,0,0,0.3), rgba(0,0,0,0.1)), url('https://images.unsplash.com/photo-1580697458130-68acf4387f16?q=80&w=1974&auto=format'); background-size: cover;">
+                        <span class="diet-badge"><i class="fas fa-fish"></i> Рыбоядный</span>
+                    </div>
+                    <div class="card-text">
+                        <h3>Spinosaurus</h3>
+                        <span class="period"><i class="far fa-calendar-alt"></i> Средний мел (~100-94 млн лет)</span>
+                        <p>Крупнейший известный теропод, превосходивший T-Rex. Отличался огромным парусообразным гребнем на спине и приспособленностью к водному образу жизни.</p>
+                        <div class="fact-icon"><i class="fas fa-water"></i> Длина до 15-16 м · Вес до 7-9 тонн</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция Геологические периоды -->
+    <section id="periods" style="background: #F3EFE7;">
+        <div class="container">
+            <h2 class="section-title">Эпохи динозавров</h2>
+            <div class="periods-flex">
+                <div class="period-card">
+                    <i class="fas fa-mountain"></i>
+                    <h3>Триасс</h3>
+                    <p>252–201 млн лет назад. Появление первых динозавров, таких как эораптор. Континенты объединены в Пангею.</p>
+                </div>
+                <div class="period-card">
+                    <i class="fas fa-dragon"></i>
+                    <h3>Юрский период</h3>
+                    <p>201–145 млн лет назад. Расцвет гигантских зауроподов и появление первых птиц. Влажный климат, буйство растительности.</p>
+                </div>
+                <div class="period-card">
+                    <i class="fas fa-volcano"></i>
+                    <h3>Меловой период</h3>
+                    <p>145–66 млн лет назад. Пик разнообразия — тираннозавриды, цератопсы, анкилозавры. Завершился массовым вымиранием.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Интересные факты -->
+    <section id="facts">
+        <div class="container">
+            <h2 class="section-title">Занимательные факты</h2>
+            <div class="facts-grid">
+                <div class="fact-item">
+                    <i class="fas fa-egg"></i>
+                    <p>Динозавры откладывали яйца, и некоторые кладки насчитывали до 20–30 яиц. Самые крупные яйца достигали размера футбольного мяча.</p>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-feather"></i>
+                    <p>Многие тероподы, включая велоцираптора, имели перья. Современные птицы — прямые потомки динозавров!</p>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-brain"></i>
+                    <p>Стегозавр обладал мозгом весом всего ~80 граммов, но при этом жил на Земле около 10 миллионов лет.</p>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-hourglass-half"></i>
+                    <p>Динозавры господствовали на планете более 165 миллионов лет — это в 3 раза дольше, чем существует человеческий род.</p>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-shoe-prints"></i>
+                    <p>Следы зауроподов могли достигать 1 метра в длину, а самые быстрые динозавры (орнитомимозавры) разгонялись до 60 км/ч.</p>
+                </div>
+                <div class="fact-item">
+                    <i class="fas fa-tshirt"></i>
+                    <p>«Тираннозавр» означает «король-ящер-тиран». У T-Rex был самый мощный укус среди всех наземных животных.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Дополнительная вдохновляющая цитата -->
+    <div class="container">
+        <div class="quote-block">
+            <i class="fas fa-dinosaur"></i>
+            <p>«Изучая динозавров, мы прикасаемся к тайнам эволюции и понимаем, как хрупок и велик мир природы.»</p>
+            <p style="font-size: 0.9rem; margin-top: 20px; font-style: normal;">— Палеонтологическое общество</p>
+        </div>
+    </div>
+
+    <!-- Секция О мезозое -->
+    <section id="about" style="border-bottom: none;">
+        <div class="container">
+            <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: center;">
+                <div style="flex: 1.2;">
+                    <h2 style="font-family: 'Playfair Display'; font-size: 2rem; color:#2C5A3B; margin-bottom: 20px;">🌿 Мезозойская эра</h2>
+                    <p style="margin-bottom: 16px;">Мезозой — эпоха средней жизни, разделенная на триасовый, юрский и меловой периоды. Это время невероятных адаптаций: от первых динозавров размером с собаку до титанических зауроподов и появления цветковых растений.</p>
+                    <p>Массовое вымирание 66 миллионов лет назад положило конец эре динозавров (кроме птиц), открыв путь млекопитающим. Сегодня палеонтология раскрывает тайны этих созданий благодаря окаменелостям и современным технологиям.</p>
+                    <div style="margin-top: 24px; display: flex; gap: 12px;">
+                        <span style="background:#EADBCB; padding: 6px 14px; border-radius: 50px;"><i class="fas fa-search"></i> 700+ видов известны</span>
+                        <span style="background:#EADBCB; padding: 6px 14px; border-radius: 50px;"><i class="fas fa-globe"></i> Все континенты</span>
+                    </div>
+                </div>
+                <div style="flex: 0.8; text-align: center; background: #DBCBB8; border-radius: 48px; padding: 30px 20px;">
+                    <i class="fas fa-fossil" style="font-size: 4rem; color:#3F2E1E;"></i>
+                    <p style="margin-top: 12px; font-weight: 600;">Новые открытия<br>меняют историю</p>
+                    <small>Каждый год ученые находят неизвестных динозавров.</small>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="social-links">
+            <a href="#" aria-label="instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="youtube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="github"><i class="fab fa-github"></i></a>
+        </div>
+        <p style="margin-bottom: 8px;"><i class="fas fa-paw"></i> Динозавры вдохновляют — наука, фильмы, искусство</p>
+        <p style="font-size: 0.8rem;">© 2025 Энциклопедия динозавров | Образовательный проект о доисторической жизни</p>
+        <p style="margin-top: 16px; font-size: 0.75rem;">Все изображения используются в информационных целях. Данные основаны на актуальных палеонтологических исследованиях.</p>
+    </div>
+</footer>
+
+</body>
+</html>
